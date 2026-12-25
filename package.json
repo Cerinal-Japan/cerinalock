@@ -1,0 +1,33 @@
+{
+  "name": "@cerinal/document",
+  "version": "1.0.0",
+  "description": "Cerinal 暗号化文書コンテナ（.cerinal v1）— 1ファイル・耐量子ハイブリッド暗号化専用 CLI / ライブラリ",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/encrypt.d.ts",
+      "import": "./dist/encrypt.js"
+    },
+    "./encrypt": {
+      "types": "./dist/encrypt.d.ts",
+      "import": "./dist/encrypt.js"
+    }
+  },
+  "bin": {
+    "cerinal": "./dist/cli/encrypt-cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli/encrypt-cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
+    "@noble/post-quantum": "^0.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.0"
+  }
+}
